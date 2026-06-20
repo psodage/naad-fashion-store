@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import Container from './Container';
 import Button from '../ui/Button';
 import { footerQuickLinks } from '../../data/navLinks';
@@ -51,12 +52,12 @@ function QuickLinks() {
     <ul className="space-y-3">
       {footerQuickLinks.map((link) => (
         <li key={link.label}>
-          <a
-            href={link.href}
+          <Link
+            to={link.to}
             className="text-sm text-gray-300 transition-colors hover:text-white"
           >
             {link.label}
-          </a>
+          </Link>
         </li>
       ))}
     </ul>
@@ -69,9 +70,9 @@ function Footer() {
       <Container className="py-16">
         <div className="grid gap-12 md:grid-cols-3">
           <div className="space-y-4">
-            <a href="/" className="text-2xl font-bold">
+            <Link to="/" className="text-2xl font-bold">
               Slick
-            </a>
+            </Link>
             <p className="max-w-xs text-sm leading-relaxed text-gray-400">
               Your destination for premium footwear. Find your sole mate with
               styles crafted for comfort and confidence.

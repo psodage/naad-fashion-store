@@ -25,12 +25,14 @@ function PromoBanner() {
               <img
                 src={getAssetPath(image)}
                 alt="Person wearing Slick sneakers"
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover object-center"
               />
             </div>
 
-            <div className="relative flex flex-col justify-center p-8 md:p-10 lg:p-14">
-              <div className="max-w-md space-y-4">
+            <div className="relative flex flex-col justify-center p-8 text-center md:p-10 md:text-left lg:p-14">
+              <div className="mx-auto max-w-md space-y-4 md:mx-0">
                 <h2 className="text-2xl font-bold leading-tight text-black md:text-3xl lg:text-4xl">
                   {title}
                 </h2>
@@ -40,7 +42,7 @@ function PromoBanner() {
                 <Button variant="secondary">{cta}</Button>
               </div>
 
-              <div className="mt-10 flex gap-3 lg:absolute lg:bottom-10 lg:right-10 lg:mt-0">
+              <div className="mt-10 flex justify-center gap-3 md:justify-start lg:absolute lg:bottom-10 lg:right-10 lg:mt-0 lg:justify-start">
                 {colorVariants.map((variant) => (
                   <ColorThumbnail
                     key={variant.id}

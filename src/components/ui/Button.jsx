@@ -1,7 +1,10 @@
 const variants = {
-  primary: 'bg-black text-white hover:bg-gray-800 shadow-md',
-  secondary: 'bg-white text-black border border-black hover:bg-gray-50',
-  outline: 'bg-transparent text-white border border-white hover:bg-white/10',
+  primary:
+    'bg-black text-white hover:bg-gray-800 shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black',
+  secondary:
+    'bg-white text-black border border-black hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black',
+  outline:
+    'bg-transparent text-white border border-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white',
 };
 
 function Button({

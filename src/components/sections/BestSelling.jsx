@@ -3,9 +3,11 @@ import SectionTitle from '../ui/SectionTitle';
 import FilterTabs from '../ui/FilterTabs';
 import ProductGrid from '../product/ProductGrid';
 import useProductFilter from '../../hooks/useProductFilter';
+import { useCart } from '../../context/CartContext';
 import { bestSellingProducts } from '../../data/products';
 
 function BestSelling() {
+  const { addToCart } = useCart();
   const { activeCategory, setActiveCategory, filteredProducts, tabs } =
     useProductFilter(bestSellingProducts);
 
@@ -21,7 +23,7 @@ function BestSelling() {
           className="mb-10 md:mb-12"
         />
 
-        <ProductGrid products={filteredProducts} />
+        <ProductGrid products={filteredProducts} onAddToCart={addToCart} />
       </Container>
     </section>
   );

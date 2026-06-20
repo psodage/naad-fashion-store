@@ -13,7 +13,7 @@ function ColorThumbnail({ variant, isActive, onClick }) {
       aria-label={`Select ${variant.label} color`}
       aria-pressed={isActive}
       onClick={onClick}
-      className={`h-16 w-16 overflow-hidden border-2 bg-white transition-all md:h-20 md:w-20 ${
+      className={`h-16 w-16 overflow-hidden border-2 bg-white transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black md:h-20 md:w-20 ${
         isActive
           ? 'border-black shadow-md'
           : 'border-white/60 hover:border-white'

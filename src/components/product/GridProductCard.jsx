@@ -5,14 +5,16 @@ import { getProductImage } from '../../utils/getProductImage';
 
 function GridProductCard({ product, onAddToCart }) {
   return (
-    <article className="relative border border-gray-100 bg-white p-4 shadow-sm transition-shadow hover:shadow-md">
+    <article className="group relative border border-gray-100 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
       {product.isNew && <Badge className="absolute left-4 top-4 z-10">NEW</Badge>}
 
-      <div className="mb-4 flex aspect-square items-center justify-center bg-brand-gray-100 p-6">
+      <div className="mb-4 flex aspect-square items-center justify-center overflow-hidden bg-brand-gray-100 p-6">
         <img
           src={getProductImage(product.image)}
           alt={product.name}
-          className="h-full w-full object-contain"
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
         />
       </div>
 

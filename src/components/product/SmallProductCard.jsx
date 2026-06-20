@@ -4,12 +4,14 @@ import { getProductImage } from '../../utils/getProductImage';
 
 function SmallProductCard({ product, onAddToCart }) {
   return (
-    <article className="w-[180px] shrink-0 snap-start sm:w-[200px] md:w-[220px]">
-      <div className="mb-4 flex aspect-square items-center justify-center bg-brand-gray-100 p-4">
+    <article className="group w-[180px] shrink-0 snap-start transition-transform duration-300 hover:-translate-y-1 sm:w-[200px] md:w-[220px]">
+      <div className="mb-4 flex aspect-square items-center justify-center overflow-hidden bg-brand-gray-100 p-4">
         <img
           src={getProductImage(product.image)}
           alt={product.name}
-          className="h-full w-full object-contain"
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
         />
       </div>
 
