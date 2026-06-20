@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import Container from './Container';
+import Logo from './Logo';
 import Button from '../ui/Button';
 import { footerQuickLinks } from '../../data/navLinks';
 
@@ -70,9 +71,7 @@ function Footer() {
       <Container className="py-16">
         <div className="grid gap-12 md:grid-cols-3">
           <div className="space-y-4">
-            <Link to="/" className="text-2xl font-bold">
-              Slick
-            </Link>
+            <Logo imageClassName="h-14 w-auto" />
             <p className="max-w-xs text-sm leading-relaxed text-gray-400">
               Your destination for premium footwear. Find your sole mate with
               styles crafted for comfort and confidence.
@@ -96,7 +95,8 @@ function Footer() {
 
         <div className="mt-12 border-t border-white/10 pt-8 text-center">
           <p className="text-sm text-gray-400">
-            &copy; {new Date().getFullYear()} Slick. All rights reserved.
+            &copy; {new Date().getFullYear()} Naad The Fashion Store. All rights
+            reserved.
           </p>
         </div>
       </Container>

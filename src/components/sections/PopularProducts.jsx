@@ -3,11 +3,13 @@ import Container from '../layout/Container';
 import Button from '../ui/Button';
 import SectionHeader from '../ui/SectionHeader';
 import ProductSlider from '../product/ProductSlider';
-import { useCart } from '../../context/CartContext';
-import { popularProducts } from '../../data/products';
+import ProductSliderSkeleton from '../ui/ProductSliderSkeleton';
+import { useAddToCart } from '../../hooks/useAddToCart';
+import { usePopularProducts } from '../../hooks/useProducts';
 
 function PopularProducts() {
-  const { addToCart } = useCart();
+  const addToCart = useAddToCart();
+  const { data: products, loading, error } = usePopularProducts();
 
   return (
     <section id="shop" className="bg-white py-16 md:py-20">
@@ -23,7 +25,22 @@ function PopularProducts() {
             </Link>
           </SectionHeader>
 
-          <ProductSlider products={popularProducts} onAddToCart={addToCart} />
+          {loading && (
+            <div aria-live="polite" aria-busy="true">
+              <span className="sr-only">Loading popular products</span>
+              <ProductSliderSkeleton />
+            </div>
+          )}
+
+          {!loading && error && (
+            <p className="text-sm text-red-600" role="alert">
+              Unable to load products. Please try again later.
+            </p>
+          )}
+
+          {!loading && !error && (
+            <ProductSlider products={products} onAddToCart={addToCart} />
+          )}
         </div>
       </Container>
     </section>

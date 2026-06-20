@@ -105,7 +105,9 @@ function CartPage() {
           <p className="mt-2 text-xs text-gray-500">
             Shipping and taxes calculated at checkout.
           </p>
-          <Button className="mt-6 w-full">Proceed to Checkout</Button>
+          <Link to="/checkout" className="mt-6 block w-full">
+            <Button className="w-full">Proceed to Checkout</Button>
+          </Link>
           <Link
             to="/shop"
             className="mt-4 block text-center text-sm font-medium text-gray-700 hover:text-black"

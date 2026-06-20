@@ -1,3 +1,4 @@
+import AnimatedSection from '../components/ui/AnimatedSection';
 import Hero from '../components/sections/Hero';
 import BrandBar from '../components/sections/BrandBar';
 import PopularProducts from '../components/sections/PopularProducts';
@@ -10,10 +11,18 @@ function HomePage() {
     <>
       <Hero />
       <BrandBar />
-      <PopularProducts />
-      <PromoBanner />
-      <BestSelling />
-      <Testimonials />
+      <AnimatedSection delay={0.05}>
+        <PopularProducts />
+      </AnimatedSection>
+      <AnimatedSection delay={0.1}>
+        <PromoBanner />
+      </AnimatedSection>
+      <AnimatedSection delay={0.05}>
+        <BestSelling />
+      </AnimatedSection>
+      <AnimatedSection delay={0.1}>
+        <Testimonials />
+      </AnimatedSection>
     </>
   );
 }
